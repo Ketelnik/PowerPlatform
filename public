@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "attributes": {
+    "class": "=if([$Status]=='Zrobione','',if(Number([$DniRobocze])>0 && ((5*floor((floor((Number(@now)+3600000)/86400000)+3)/7)+if((floor((Number(@now)+3600000)/86400000)+3)-7*floor((floor((Number(@now)+3600000)/86400000)+3)/7)>=5,5,(floor((Number(@now)+3600000)/86400000)+3)-7*floor((floor((Number(@now)+3600000)/86400000)+3)/7)+1))-(5*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)+if((floor((Number([$DataZlecenia])+43200000)/86400000)+3)-7*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)>=5,5,(floor((Number([$DataZlecenia])+43200000)/86400000)+3)-7*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)+1)))>Number([$DniRobocze]),'sp-field-severity--severeWarning',if(Number([$DniRobocze])>0 && ((5*floor((floor((Number(@now)+3600000)/86400000)+3)/7)+if((floor((Number(@now)+3600000)/86400000)+3)-7*floor((floor((Number(@now)+3600000)/86400000)+3)/7)>=5,5,(floor((Number(@now)+3600000)/86400000)+3)-7*floor((floor((Number(@now)+3600000)/86400000)+3)/7)+1))-(5*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)+if((floor((Number([$DataZlecenia])+43200000)/86400000)+3)-7*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)>=5,5,(floor((Number([$DataZlecenia])+43200000)/86400000)+3)-7*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)+1)))==Number([$DniRobocze]),'sp-field-severity--warning','')))"
+  },
+  "style": {
+    "padding": "0 6px",
+    "border-radius": "4px"
+  },
+  "txtContent": "=if([$Status]=='Zrobione','—',toString(((5*floor((floor((Number(@now)+3600000)/86400000)+3)/7)+if((floor((Number(@now)+3600000)/86400000)+3)-7*floor((floor((Number(@now)+3600000)/86400000)+3)/7)>=5,5,(floor((Number(@now)+3600000)/86400000)+3)-7*floor((floor((Number(@now)+3600000)/86400000)+3)/7)+1))-(5*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)+if((floor((Number([$DataZlecenia])+43200000)/86400000)+3)-7*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)>=5,5,(floor((Number([$DataZlecenia])+43200000)/86400000)+3)-7*floor((floor((Number([$DataZlecenia])+43200000)/86400000)+3)/7)+1))))+if(Number([$DniRobocze])>0,' / '+toString(Number([$DniRobocze])),'')+' dni')"
+}
